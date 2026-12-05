@@ -11,7 +11,7 @@
     "prepare": "husky",
     "test": "vitest run",
     "typecheck": "tsc -b",
-    "build:app": "tsc -b && vite build --mode app",
+    "build:app": "tsc -b && vite build",
     "android:sync": "npm run build:app && cap sync android"
   },
   "dependencies": {
