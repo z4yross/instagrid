@@ -297,7 +297,7 @@ function Editor({ source, editing, onClose }: EditorProps) {
 
   return (
     <div className="grid h-full grid-rows-[auto_minmax(0,1fr)_auto] desk:grid-cols-[minmax(0,1fr)_300px] desk:grid-rows-[auto_minmax(0,1fr)]">
-      <header className="col-span-full flex h-(--topbar-h) items-center gap-2 border-b border-line bg-panel pr-2 pl-4">
+      <header className="col-span-full box-content flex h-(--topbar-h) items-center pt-[env(safe-area-inset-top)] gap-2 border-b border-line bg-panel pr-2 pl-4">
         <h2 className="min-w-0 truncate text-md font-semibold">
           {editing ? 'Edit symmetry pattern' : 'Symmetry'}
           <span className="ml-2 hidden font-normal text-ink-3 desk:inline">{source.name}</span>

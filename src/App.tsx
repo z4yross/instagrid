@@ -18,6 +18,7 @@ import { ReceiveDialog } from '@/ui/ReceiveDialog'
 import { SymmetryEditor } from '@/ui/SymmetryEditor'
 import { TopBar } from '@/ui/TopBar'
 import { useIsDesktop } from '@/ui/useIsDesktop'
+import { useTheme } from '@/theme/theme'
 import { useKeyboard } from '@/ui/useKeyboard'
 
 let booted = false
@@ -45,7 +46,13 @@ export default function App() {
   const saveStatus = useUi((s) => s.saveStatus)
 
   const desktop = useIsDesktop()
+  const theme = useTheme()
   useKeyboard()
+
+  // Status and navigation bar icons follow the app theme, not the phone's (SPEC V59).
+  useEffect(() => {
+    if (isNativeApp) void import('@/native/systemBars').then((bars) => bars.matchTheme(theme))
+  }, [theme])
 
   useEffect(() => {
     useOverlays.getState().setPickFiles(() => input.current?.click())
