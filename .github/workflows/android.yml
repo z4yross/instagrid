@@ -1,10 +1,13 @@
 name: Android release
 
 # Push a tag like v1.2.3 and this builds the signed APK and publishes it as a
-# GitHub release. Obtainium follows those releases (SPEC V60).
+# GitHub release. Obtainium follows those releases (SPEC V60). Pull requests
+# build the APK too, to catch a broken Android build before it is merged, but
+# publish nothing.
 on:
   push:
     tags: ['v*.*.*']
+  pull_request:
   workflow_dispatch:
     inputs:
       tag:
@@ -15,7 +18,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: android-release
+  group: android-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -23,6 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TAG: ${{ github.event.inputs.tag || github.ref_name }}
+      PUBLISH: ${{ github.event_name != 'pull_request' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -30,6 +34,7 @@ jobs:
           ref: ${{ github.event.inputs.tag || github.ref }}
 
       - name: Version from tag
+        if: env.PUBLISH == 'true'
         run: |
           if [[ ! "$TAG" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
             echo "Tag must look like v1.2.3, got $TAG" >&2
@@ -85,12 +90,13 @@ jobs:
         run: |
           apk=android/app/build/outputs/apk/release/app-release.apk
           "$ANDROID_HOME"/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner verify --print-certs "$apk"
-          cp "$apk" "instagrid-$TAG.apk"
 
       - name: Publish release
+        if: env.PUBLISH == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          cp android/app/build/outputs/apk/release/app-release.apk "instagrid-$TAG.apk"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "instagrid-$TAG.apk" --clobber
           else
