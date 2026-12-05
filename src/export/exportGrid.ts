@@ -3,7 +3,8 @@ import type { ExportItem } from './plan'
 import { renderExportCell } from './render'
 import type { ImageSource } from './render'
 
-export type ExportFormat = 'zip' | 'files'
+/** `gallery` is the Android app: posts go straight to the phone's gallery (SPEC V57). */
+export type ExportFormat = 'zip' | 'files' | 'gallery'
 
 export interface ExportProgress {
   done: number
@@ -32,15 +33,20 @@ function download(blob: Blob, fileName: string) {
 
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
-/** Safe file name for the ZIP, from the project name. */
-export function archiveName(projectName: string): string {
+/** Safe file name stem from the project name. */
+export function fileStem(projectName: string): string {
   const base = projectName
     .normalize('NFKD')
     .replace(/[^\w\s-]/g, '')
     .trim()
     .replace(/\s+/g, '-')
     .toLowerCase()
-  return `${base || 'instagrid'}.zip`
+  return base || 'instagrid'
+}
+
+/** Safe file name for the ZIP, from the project name. */
+export function archiveName(projectName: string): string {
+  return `${fileStem(projectName)}.zip`
 }
 
 /**
@@ -79,7 +85,12 @@ export async function exportGrid(
 
   if (signal?.aborted || rendered.length === 0) return { delivered: 0, failed }
 
-  if (format === 'zip') {
+  if (format === 'gallery') {
+    const { saveToGallery } = await import('@/native/gallery')
+    // The grid name keeps posts from different grids apart in the one album.
+    const stem = fileStem(projectName)
+    await saveToGallery(rendered.map((file) => ({ ...file, fileName: `${stem}-${file.fileName}` })))
+  } else if (format === 'zip') {
     const zip = new JSZip()
     for (const file of rendered) zip.file(file.fileName, file.blob)
     download(await zip.generateAsync({ type: 'blob' }), archiveName(projectName))

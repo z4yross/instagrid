@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { isNativeApp } from '@/native/platform'
 
 /** Matches the `desk` breakpoint in index.css and DESIGN.md (above 820px). */
 const QUERY = '(min-width: 821px)'
@@ -17,7 +18,8 @@ function subscribe(listener: () => void) {
 export function useIsDesktop(): boolean {
   return useSyncExternalStore(
     subscribe,
-    () => window.matchMedia(QUERY).matches,
+    // The Android app always uses the phone layout, even on a tablet (SPEC V59).
+    () => !isNativeApp && window.matchMedia(QUERY).matches,
     () => true
   )
 }

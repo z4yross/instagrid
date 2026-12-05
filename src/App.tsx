@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { boot, stashUnsaved } from '@/db/session'
+import { isNativeApp } from '@/native/platform'
 import { useLibrary } from '@/store/library'
 import { useProject } from '@/store/project'
 import { useUi } from '@/store/ui'
@@ -50,15 +51,31 @@ export default function App() {
     useOverlays.getState().setPickFiles(() => input.current?.click())
     if (booted) return
     booted = true
-    void boot(window.localStorage, { width: window.innerWidth, height: window.innerHeight }).then(
-      (migration) => {
-        if (migration.imported) {
-          toast(
-            `Brought over ${migration.images} photos and ${migration.projects} grids from the previous version. Photo framing may differ slightly.`
-          )
-        }
+    const ready = boot(window.localStorage, {
+      width: window.innerWidth,
+      height: window.innerHeight,
+    }).then((migration) => {
+      if (migration.imported) {
+        toast(
+          `Brought over ${migration.images} photos and ${migration.projects} grids from the previous version. Photo framing may differ slightly.`
+        )
       }
-    )
+    })
+    // Photos shared to the Android app join the grid once the project is open (SPEC V58).
+    if (isNativeApp) {
+      void import('@/native/shareTarget').then(({ listenForSharedPhotos }) =>
+        listenForSharedPhotos(
+          (files) => void ready.then(() => importAndReport(files)),
+          (names) =>
+            toast(
+              names.length === 1
+                ? `${names[0]} could not be read.`
+                : `${names.length} shared files could not be read.`,
+              'error'
+            )
+        )
+      )
+    }
   }, [])
 
   useEffect(() => {

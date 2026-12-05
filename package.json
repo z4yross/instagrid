@@ -10,9 +10,16 @@
     "preview": "vite preview",
     "prepare": "husky",
     "test": "vitest run",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "build:app": "tsc -b && vite build --mode app",
+    "android:sync": "npm run build:app && cap sync android"
   },
   "dependencies": {
+    "@capacitor-community/media": "^9.1.0",
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/core": "^9.1.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capgo/capacitor-share-target": "^9.0.0",
     "jszip": "^3.10.1",
     "lucide-react": "^1.16.0",
     "peerjs": "^1.5.5",
@@ -24,6 +31,7 @@
   },
   "devDependencies": {
     "@babel/core": "^7.29.0",
+    "@capacitor/cli": "^9.1.0",
     "@commitlint/cli": "^20.5.3",
     "@commitlint/config-conventional": "^20.5.3",
     "@eslint/js": "^10.0.1",

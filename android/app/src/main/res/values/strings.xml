@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">InstaGrid</string>
+    <string name="title_activity_main">InstaGrid</string>
+    <string name="package_name">com.z4yross.instagrid</string>
+    <string name="custom_url_scheme">com.z4yross.instagrid</string>
+</resources>
