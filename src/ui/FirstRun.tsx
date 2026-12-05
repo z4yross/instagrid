@@ -1,6 +1,7 @@
 import { ImagePlus, RotateCcw, Smartphone } from 'lucide-react'
 import { useState } from 'react'
 import { orderLabel } from '@/core/numbering'
+import { isNativeApp } from '@/native/platform'
 import { ICON } from './classes'
 import { Button } from './kit'
 import { useOverlays } from './overlays'
@@ -37,16 +38,23 @@ export function FirstRun() {
             <ImagePlus {...ICON} />
             Add photos
           </Button>
-          <span className="text-ink-3">or drop them anywhere. Nothing is stored online.</span>
+          <span className="text-ink-3">
+            {isNativeApp
+              ? 'or share them to InstaGrid from your gallery. Nothing is stored online.'
+              : 'or drop them anywhere. Nothing is stored online.'}
+          </span>
         </div>
-        <Button
-          variant="ghost"
-          className="mt-2 -ml-2 px-2 text-ink-2"
-          onClick={() => openDialog('receive')}
-        >
-          <Smartphone {...ICON} />
-          Add photos from your phone
-        </Button>
+        {/* Sending from a phone to itself makes no sense inside the Android app (SPEC V59). */}
+        {!isNativeApp && (
+          <Button
+            variant="ghost"
+            className="mt-2 -ml-2 px-2 text-ink-2"
+            onClick={() => openDialog('receive')}
+          >
+            <Smartphone {...ICON} />
+            Add photos from your phone
+          </Button>
+        )}
 
         <div key={run} className="mt-8 grid grid-cols-3 gap-[3px]" aria-hidden>
           {ORDER.map((n) => (

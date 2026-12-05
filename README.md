@@ -76,6 +76,21 @@ Project documents:
 
 GitHub Pages through GitHub Actions. A push to `main` deploys.
 
+## Android app
+
+The same app, wrapped with Capacitor, for phones. It works offline, saves exports to the gallery (album InstaGrid) and accepts photos shared from the gallery.
+
+Install it with [Obtainium](https://github.com/ImranR98/Obtainium): add `https://github.com/z4yross/instagrid` as an app. Obtainium picks up each new release.
+
+Releasing: push a tag like `v1.2.3`. The `Android release` workflow builds the APK, signs it and attaches it to a GitHub release. The signing key lives in the repo secrets `INSTAGRID_KEYSTORE_BASE64`, `INSTAGRID_KEYSTORE_PASSWORD`, `INSTAGRID_KEY_ALIAS` and `INSTAGRID_KEY_PASSWORD`. Android only accepts updates signed with the same key, so keep a backup of it.
+
+Local build, with JDK 21 and the Android SDK:
+
+```sh
+npm run android:sync           # web build for the app, copied into android/
+cd android && ./gradlew assembleDebug
+```
+
 ## Data from the previous version
 
 The first time the new version opens in a browser that used the old one, it imports the old photos, saved profiles and last layout. The old data is left untouched. Photo framing inside a cell may differ slightly, because the old version stored offsets in screen pixels without the grid size they referred to.

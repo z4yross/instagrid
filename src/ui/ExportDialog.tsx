@@ -8,6 +8,7 @@ import { planExport } from '@/export/plan'
 import type { ExportItem } from '@/export/plan'
 import { imageById, useLibrary } from '@/store/library'
 import type { LibraryImage } from '@/store/library'
+import { isNativeApp } from '@/native/platform'
 import { useProject } from '@/store/project'
 import { Button, Dialog } from './kit'
 import { toast, useOverlays } from './overlays'
@@ -53,7 +54,9 @@ function CellThumb({ item, image }: { item: ExportItem; image: LibraryImage | un
   )
 }
 
-const FORMATS: { value: ExportFormat; title: string; detail: string }[] = [
+type FormatOption = { value: ExportFormat; title: string; detail: string }
+
+const WEB_FORMATS: FormatOption[] = [
   {
     value: 'zip',
     title: 'One ZIP file',
@@ -67,6 +70,16 @@ const FORMATS: { value: ExportFormat; title: string; detail: string }[] = [
   },
 ]
 
+const APP_FORMATS: FormatOption[] = [
+  {
+    value: 'gallery',
+    title: 'Save to gallery',
+    detail: 'Each post goes to the InstaGrid album, numbered in upload order.',
+  },
+]
+
+const FORMATS = isNativeApp ? APP_FORMATS : WEB_FORMATS
+
 /** Export: numbered strip in posting order, format choice, progress (SPEC V41-V44). */
 export function ExportDialog() {
   const open = useOverlays((s) => s.dialog === 'export')
@@ -75,7 +88,7 @@ export function ExportDialog() {
   const projectName = useProject((s) => s.name)
   const images = useLibrary((s) => s.images)
   const [format, setFormat] = useState<ExportFormat>(() =>
-    window.matchMedia('(pointer: coarse)').matches ? 'files' : 'zip'
+    isNativeApp ? 'gallery' : window.matchMedia('(pointer: coarse)').matches ? 'files' : 'zip'
   )
   const [progress, setProgress] = useState<ExportProgress | null>(null)
   const abort = useRef<AbortController | null>(null)
