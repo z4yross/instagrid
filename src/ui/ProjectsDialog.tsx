@@ -120,7 +120,7 @@ export function ProjectsDialog() {
           onKeyDown={(event) => {
             if (event.key === 'Enter') event.currentTarget.blur()
           }}
-          className="h-(--control-h) w-full rounded-control border border-line bg-raised px-2.5 hover:border-line-strong"
+          className="h-(--control-h) w-full rounded-control bg-fill px-2.5 hover:bg-fill-hover"
         />
       </div>
 
@@ -138,7 +138,7 @@ export function ProjectsDialog() {
           return (
             <li
               key={project.id}
-              className={`flex items-center gap-1 rounded-control border p-1 ${current ? 'border-ink' : 'border-line'}`}
+              className={`flex items-center gap-1 rounded-control p-1 ${current ? 'bg-fill shadow-[inset_0_0_0_2px_var(--ink)]' : 'bg-fill'}`}
             >
               <button
                 type="button"

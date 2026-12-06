@@ -34,10 +34,8 @@ export function OverlayHost() {
           <div
             key={t.id}
             role={t.tone === 'error' ? 'alert' : 'status'}
-            className={`pointer-events-auto flex max-w-[min(100%,28rem)] items-start gap-2 rounded-control border py-2 pr-1.5 pl-3 shadow-dialog ${
-              t.tone === 'error'
-                ? 'border-warn-line bg-warn-bg text-warn-ink'
-                : 'border-line bg-raised text-ink'
+            className={`pointer-events-auto flex max-w-[min(100%,28rem)] items-start gap-2 rounded-control py-2 pr-1.5 pl-3 shadow-dialog ${
+              t.tone === 'error' ? 'bg-warn-bg text-warn-ink' : 'bg-raised text-ink'
             }`}
           >
             {t.tone === 'error' && (

@@ -64,7 +64,7 @@ export function TopBar() {
     saveStatus === 'saved' ? Check : saveStatus === 'saving' ? LoaderCircle : CircleAlert
 
   return (
-    <header className="col-span-full box-content flex h-(--topbar-h) items-center pt-[env(safe-area-inset-top)] gap-0.5 border-b border-line bg-panel pr-2 pl-3 desk:gap-2 desk:px-3">
+    <header className="col-span-full box-content flex h-(--topbar-h) items-center pt-[env(safe-area-inset-top)] gap-0.5 bg-panel pr-2 pl-3 desk:gap-2 desk:px-3">
       <span className="hidden items-center gap-2 text-md font-semibold tracking-[-0.01em] desk:flex">
         <GridMark />
         InstaGrid

@@ -11,10 +11,9 @@ const BUTTON_BASE =
   'inline-flex h-(--control-h) items-center justify-center gap-1.5 rounded-control border px-3 font-medium whitespace-nowrap transition-colors duration-150 ease-out disabled:text-disabled'
 
 const BUTTON_VARIANT: Record<ButtonVariant, string> = {
-  default:
-    'border-line bg-raised enabled:hover:border-line-strong enabled:hover:bg-raised-hover enabled:active:bg-raised-press',
+  default: 'border-transparent bg-fill enabled:hover:bg-fill-hover enabled:active:bg-fill-press',
   primary:
-    'border-ink bg-ink text-on-ink enabled:hover:border-primary-hover enabled:hover:bg-primary-hover enabled:active:bg-primary-press disabled:border-line disabled:bg-raised',
+    'border-ink bg-ink text-on-ink enabled:hover:border-primary-hover enabled:hover:bg-primary-hover enabled:active:bg-primary-press disabled:border-transparent disabled:bg-fill',
   ghost: 'border-transparent bg-transparent enabled:hover:bg-hover enabled:active:bg-press',
 }
 
@@ -119,7 +118,7 @@ export function Dialog({
           </header>
           <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-3 pb-5">{children}</div>
           {footer && (
-            <footer className="flex flex-none items-center justify-end gap-2 border-t border-line px-5 py-3 [&>button]:flex-1 desk:[&>button]:flex-none">
+            <footer className="flex flex-none items-center justify-end gap-2 px-5 pt-2 pb-4 [&>button]:flex-1 desk:[&>button]:flex-none">
               {footer}
             </footer>
           )}

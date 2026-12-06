@@ -124,7 +124,7 @@ Rejected, confirmed by the owner: the cluttered editor with many panels and butt
 
 - Achromatic neutrals in both themes; photos are the only color besides the order numbers.
 - One accent with one job: posting order.
-- Flat surfaces, hairline borders, small radii.
+- Flat surfaces separated by tone and spacing, no hairline dividers, small radii.
 - One sans family with tabular figures.
 - Light and dark themes from one token set; dark is neutral dark gray, never pure black.
 
@@ -142,7 +142,7 @@ Zero-chroma grays for every surface and all text, one vermilion, and an amber re
 - **Panel** (`panel`): library and inspector surfaces, one step off the ground.
 - **Raised** (`raised`): buttons, inputs, dialogs, sheets.
 - **Empty Cell** (`cell-empty`): grid cells with nothing in them.
-- **Hairline** (`line`, `line-strong`): borders and dividers; `line-strong` on hover and for the grid's cut lines.
+- **Fill** (`fill`, `fill-hover`, `fill-press`): translucent tonal fill for buttons, inputs and option cards, so controls read as objects without an outline. **Line** (`line`, `line-strong`) is left only for drop targets and the grid's cut lines; panels, bars and sections never get a dividing line.
 - **Ink** (`ink`, `ink-2`, `ink-3`): text in three steps; `ink` is also the selection outline, the focus ring and the primary button fill.
 - **On Ink** (`on-ink`): text and icons on an ink fill.
 - **Amber Warning** (`warn-bg`, `warn-line`, `warn-ink`): low-resolution notice only.
@@ -201,20 +201,20 @@ Flat. Depth is tonal: ground, panel, raised. Shadows exist only on things that f
 
 ## Shapes
 
-Small, consistent corners: 6px on controls, notes, dialogs and sheets; 4px on order chips. Grid cells and photos are square-cornered, because that is how they post. Borders are 1px hairlines. Selection is a 2px ink outline with square white handles at the corners.
+Small, consistent corners: 6px on controls, notes, dialogs and sheets; 4px on order chips. Grid cells and photos are square-cornered, because that is how they post. Surfaces and controls have no outline: a panel is separated from the canvas by its tone, a section from the next by space. Outlines are reserved for state. Selection is a 2px ink outline with square white handles at the corners.
 
 ## Components
 
 ### Buttons
 
 - **Shape:** gently rounded (6px), 32px tall on desktop, 44px on mobile.
-- **Default:** raised fill, hairline border, ink label at weight 500. Hover darkens the border; press darkens the fill.
+- **Default:** tonal fill, no border, ink label at weight 500. Hover and press darken the fill.
 - **Primary:** ink fill, on-ink label. One per view (Export).
 - **Ghost:** no border or fill until hover.
 - **Icon button:** 32px square, `ink-2` icon, hover fill only. Icons are 18px line icons, 1.6 stroke.
 - **Pressed toggle:** ink fill, as primary (Preview while on).
 - **Focus:** 2px ink outline, 2px offset, on every interactive element.
-- **Motion:** 160ms background and border transitions on `cubic-bezier(0.16, 1, 0.3, 1)`.
+- **Motion:** 160ms background transitions on `cubic-bezier(0.16, 1, 0.3, 1)`.
 
 ### Order chip (signature)
 
@@ -226,7 +226,7 @@ A vertical list of rows: icon, label, and a right-aligned shortcut or hint in `i
 
 ### Warning note
 
-Amber fill and border, amber ink, warning icon. Used for the low-resolution notice in the inspector and as a small badge on the cell.
+Amber fill, amber ink, warning icon, no border. Used for the low-resolution notice in the inspector and as a small badge on the cell.
 
 ### Library
 
@@ -234,7 +234,7 @@ Two-column thumbnail grid. A placed photo carries a small check badge. "Add colo
 
 ### Dialog
 
-Raised surface, 6px radius, dialog shadow, scrim behind. Format choices are bordered option cards; the checked one gets an ink border.
+Raised surface, 6px radius, dialog shadow, scrim behind. Format choices are tonal option cards; the checked one gets a 2px inset ink ring.
 
 ### Mobile action bar and sheet
 
