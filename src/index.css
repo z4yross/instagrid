@@ -23,6 +23,9 @@
   --color-disabled: var(--disabled);
   --color-hover: var(--hover);
   --color-press: var(--press);
+  --color-fill: var(--fill);
+  --color-fill-hover: var(--fill-hover);
+  --color-fill-press: var(--fill-press);
   --color-swatch-line: var(--swatch-line);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);

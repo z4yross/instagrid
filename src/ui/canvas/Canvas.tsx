@@ -108,7 +108,7 @@ export function Canvas() {
       role="group"
       aria-label="Grid view"
       data-canvas-control
-      className="flex items-center gap-0.5 rounded-control border border-line bg-raised p-0.5 text-sm text-ink-2"
+      className="flex items-center gap-0.5 rounded-control bg-panel p-0.5 text-sm text-ink-2"
     >
       <button
         type="button"
@@ -272,7 +272,7 @@ export function Canvas() {
       {adjusting && (
         <p
           role="status"
-          className="pointer-events-none absolute inset-x-3 bottom-3 z-(--z-canvas-overlay) mx-auto w-max max-w-[calc(100%-1.5rem)] rounded-full border border-line bg-raised px-3 py-1.5 text-center text-sm text-ink-2"
+          className="pointer-events-none absolute inset-x-3 bottom-3 z-(--z-canvas-overlay) mx-auto w-max max-w-[calc(100%-1.5rem)] rounded-full bg-raised px-3 py-1.5 shadow-[0_4px_14px_-6px_rgb(0_0_0/0.25)] text-center text-sm text-ink-2"
         >
           <span className="pointer-coarse:hidden">
             Drag to move the photo, scroll to zoom. Press Esc when done.

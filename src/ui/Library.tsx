@@ -127,7 +127,7 @@ export function Library() {
   const openDialog = useOverlays((s) => s.openDialog)
 
   return (
-    <aside aria-label="Photos" className="flex min-h-0 flex-col border-r border-line bg-panel">
+    <aside aria-label="Photos" className="flex min-h-0 flex-col bg-panel">
       <div className="flex h-11 flex-none items-center gap-2 pr-2 pl-4">
         <h2 className="font-semibold">
           Photos {count > 0 && <span className="font-normal text-ink-3">{count}</span>}
@@ -153,7 +153,7 @@ export function Library() {
         )}
       </div>
 
-      <div className="flex-none border-t border-line-soft px-4 py-3">
+      <div className="flex-none px-4 py-3">
         <Button className="w-full justify-start" onClick={addColorCell}>
           <SquareDashed {...ICON} />
           Add color cell

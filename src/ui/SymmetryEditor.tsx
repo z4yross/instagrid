@@ -297,7 +297,7 @@ function Editor({ source, editing, onClose }: EditorProps) {
 
   return (
     <div className="grid h-full grid-rows-[auto_minmax(0,1fr)_auto] desk:grid-cols-[minmax(0,1fr)_300px] desk:grid-rows-[auto_minmax(0,1fr)]">
-      <header className="col-span-full box-content flex h-(--topbar-h) items-center pt-[env(safe-area-inset-top)] gap-2 border-b border-line bg-panel pr-2 pl-4">
+      <header className="col-span-full box-content flex h-(--topbar-h) items-center pt-[env(safe-area-inset-top)] gap-2 bg-panel pr-2 pl-4">
         <h2 className="min-w-0 truncate text-md font-semibold">
           {editing ? 'Edit symmetry pattern' : 'Symmetry'}
           <span className="ml-2 hidden font-normal text-ink-3 desk:inline">{source.name}</span>
@@ -350,7 +350,7 @@ function Editor({ source, editing, onClose }: EditorProps) {
 
       <aside
         aria-label="Pattern settings"
-        className="max-h-[46dvh] overflow-y-auto border-t border-line bg-panel pb-[env(safe-area-inset-bottom)] desk:max-h-none desk:border-t-0 desk:border-l"
+        className="max-h-[46dvh] overflow-y-auto bg-panel pb-[env(safe-area-inset-bottom)] desk:max-h-none"
       >
         <Group title="Mirror lines">
           <div className="flex flex-wrap gap-1.5">
@@ -361,7 +361,7 @@ function Editor({ source, editing, onClose }: EditorProps) {
                 aria-pressed={recipe.axes === n}
                 aria-label={`${n} mirror ${n === 1 ? 'line' : 'lines'}`}
                 onClick={() => update({ axes: n })}
-                className="h-(--control-h) min-w-(--control-h) rounded-control border border-line bg-raised px-2 font-medium transition-colors duration-150 ease-out hover:border-line-strong aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-on-ink"
+                className="h-(--control-h) min-w-(--control-h) rounded-control bg-fill px-2 font-medium transition-colors duration-150 ease-out hover:bg-fill-hover aria-pressed:bg-ink aria-pressed:text-on-ink"
               >
                 {n}
               </button>
@@ -462,7 +462,7 @@ function Editor({ source, editing, onClose }: EditorProps) {
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="grid gap-3 border-b border-line-soft p-4 last:border-b-0">
+    <section className="grid gap-3 px-4 pt-4 pb-5">
       <h3 className="font-semibold">{title}</h3>
       {children}
     </section>
@@ -492,7 +492,7 @@ function Slider({
   readout: string
 }) {
   const nudge =
-    'grid size-(--control-h) flex-none place-items-center rounded-control border border-line bg-raised transition-colors duration-150 ease-out hover:border-line-strong'
+    'grid size-(--control-h) flex-none place-items-center rounded-control bg-fill transition-colors duration-150 ease-out hover:bg-fill-hover active:bg-fill-press'
   return (
     <div className="grid gap-1">
       <label htmlFor={id} className="text-sm text-ink-3">
@@ -553,7 +553,7 @@ function Stepper({
   format: (value: number) => string
 }) {
   const button =
-    'grid size-(--control-h) flex-none place-items-center rounded-control border border-line bg-raised transition-colors duration-150 ease-out enabled:hover:border-line-strong disabled:text-disabled'
+    'grid size-(--control-h) flex-none place-items-center rounded-control bg-fill transition-colors duration-150 ease-out enabled:hover:bg-fill-hover enabled:active:bg-fill-press disabled:text-disabled'
   return (
     <div role="group" aria-label={label} className="flex items-center gap-2">
       <button

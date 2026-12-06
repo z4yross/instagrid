@@ -60,7 +60,7 @@ export function FirstRun() {
           {ORDER.map((n) => (
             <div
               key={n}
-              className="relative aspect-[3/4] animate-order-cell border border-dashed border-dash bg-cell-empty"
+              className="relative aspect-[3/4] animate-order-cell bg-cell-empty"
               style={{ animationDelay: `${500 + (n - 1) * 260}ms` }}
             >
               <span

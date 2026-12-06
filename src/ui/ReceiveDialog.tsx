@@ -98,7 +98,7 @@ export function ReceiveDialog() {
       }
     >
       {state.status === 'error' ? (
-        <p className="flex gap-2 rounded-control border border-warn-line bg-warn-bg p-3 text-warn-ink">
+        <p className="flex gap-2 rounded-control bg-warn-bg p-3 text-warn-ink">
           <TriangleAlert aria-hidden className="mt-px size-4 flex-none" strokeWidth={1.8} />
           <span>{state.message}</span>
         </p>
@@ -163,7 +163,7 @@ export function ReceiveDialog() {
                 value={url}
                 aria-label="Link to send photos"
                 onFocus={(event) => event.currentTarget.select()}
-                className="h-(--control-h) min-w-0 flex-1 rounded-control border border-line bg-raised px-2.5 text-sm text-ink-2"
+                className="h-(--control-h) min-w-0 flex-1 rounded-control bg-fill px-2.5 text-sm text-ink-2"
               />
               <Button onClick={() => void copyLink()}>Copy link</Button>
             </div>

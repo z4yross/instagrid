@@ -45,7 +45,7 @@ export function MobileBottom() {
   if (mode === 'preview') return null
 
   return (
-    <div className="border-t border-line bg-panel pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] desk:hidden">
+    <div className="bg-panel pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] desk:hidden">
       {mode === 'adjust' && info.single && info.image ? (
         <AdjustBar />
       ) : info.blocks.length > 0 ? (
@@ -73,7 +73,7 @@ function SelectionBar() {
 
   return (
     <div>
-      <div className="flex min-h-11 items-center gap-2 border-b border-line-soft pr-1 pl-4 text-sm text-ink-2">
+      <div className="flex min-h-11 items-center gap-2 pr-1 pl-4 text-sm text-ink-2">
         <strong className="truncate font-semibold text-ink">{title}</strong>
         <span className="flex-none">{detail}</span>
         {info.lowRes && (

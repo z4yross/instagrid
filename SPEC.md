@@ -182,6 +182,7 @@ Rebuild browser-only Instagram feed planner from scratch: arrange image blocks o
 | T31 | x      | E7: Symmetry editor screen, entry points (inspector, library, mobile bar); verified in browser on desktop and touch                                                                                                   | V51,V52,V55           |
 | T32 | x      | One-degree minus / plus buttons on the symmetry angle sliders (owner request 2026-11-26)                                                                                                                              | V56                   |
 | T33 | x      | Android app: Capacitor wrapper, gallery export, share target, phone-only layout, icon, signed release workflow for Obtainium (owner request i149)                                                                     | C12,V57,V58,V59,V60   |
+| T34 | x      | Visual refresh: drop hairline dividers and control borders, separate by tone and spacing, tonal fill for controls (owner request i149/i155, 2026-12-06)                                                               | DESIGN.md             |
 
 ---
 

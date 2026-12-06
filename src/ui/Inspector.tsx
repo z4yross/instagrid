@@ -47,7 +47,7 @@ export function Inspector() {
         <Section>
           <AdjustControls block={single} image={image} />
         </Section>
-        <div className="mt-auto border-t border-line-soft p-4">
+        <div className="mt-auto p-4">
           <Button variant="primary" className="w-full" onClick={exitAdjust}>
             Done
           </Button>
@@ -127,7 +127,7 @@ export function Inspector() {
         </dl>
 
         {info.lowRes && (
-          <p className="mt-4 flex gap-2 rounded-control border border-warn-line bg-warn-bg p-3 text-sm text-warn-ink">
+          <p className="mt-4 flex gap-2 rounded-control bg-warn-bg p-3 text-sm text-warn-ink">
             <TriangleAlert aria-hidden className="mt-px size-4 flex-none" strokeWidth={1.8} />
             <span>
               <strong className="font-semibold">Low resolution.</strong> The photo is smaller than
@@ -195,10 +195,7 @@ export function Inspector() {
 
 function Panel({ children }: { children: ReactNode }) {
   return (
-    <aside
-      aria-label="Selection"
-      className="flex min-h-0 flex-col overflow-y-auto border-l border-line bg-panel"
-    >
+    <aside aria-label="Selection" className="flex min-h-0 flex-col overflow-y-auto bg-panel">
       {children}
     </aside>
   )
@@ -216,7 +213,7 @@ function Header({
   color?: string
 }) {
   return (
-    <div className="flex items-center gap-3 border-b border-line-soft p-4">
+    <div className="flex items-center gap-3 p-4">
       {(thumb || color) && (
         <span
           className="size-11 flex-none overflow-hidden rounded-chip bg-cell-empty"
@@ -235,7 +232,7 @@ function Header({
 
 function Section({ title, children }: { title?: string; children: ReactNode }) {
   return (
-    <section className="border-b border-line-soft p-4 last:border-b-0">
+    <section className="px-4 pt-4 pb-5">
       {title && <h3 className="mb-3 font-semibold">{title}</h3>}
       {children}
     </section>
@@ -244,7 +241,7 @@ function Section({ title, children }: { title?: string; children: ReactNode }) {
 
 function Blank({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="border-b border-line-soft p-4 text-ink-2">
+    <div className="p-4 text-ink-2">
       <h2 className="mb-1 font-semibold text-ink">{title}</h2>
       <p className="text-pretty">{children}</p>
     </div>
@@ -259,7 +256,7 @@ function Key({ name, keys }: { name: string; keys: string[] }) {
         {keys.map((key) => (
           <kbd
             key={key}
-            className="rounded-chip border border-line bg-raised px-1.5 py-px font-sans text-xs font-medium text-ink-2"
+            className="rounded-chip bg-fill px-1.5 py-px font-sans text-xs font-medium text-ink-2"
           >
             {key}
           </kbd>

@@ -173,7 +173,7 @@ export function ExportDialog() {
       </div>
 
       {lowRes > 0 && (
-        <p className="mt-3 flex gap-2 rounded-control border border-warn-line bg-warn-bg p-3 text-sm text-warn-ink">
+        <p className="mt-3 flex gap-2 rounded-control bg-warn-bg p-3 text-sm text-warn-ink">
           <TriangleAlert aria-hidden className="mt-px size-4 flex-none" strokeWidth={1.8} />
           <span>
             <strong className="font-semibold">
@@ -189,7 +189,7 @@ export function ExportDialog() {
         {FORMATS.map((option) => (
           <label
             key={option.value}
-            className="flex min-h-[52px] cursor-pointer items-center gap-3 rounded-control border border-line bg-raised px-3 py-2 hover:border-line-strong has-checked:border-ink has-checked:shadow-[inset_0_0_0_1px_var(--ink)]"
+            className="flex min-h-[52px] cursor-pointer items-center gap-3 rounded-control bg-fill px-3 py-2 hover:bg-fill-hover has-checked:shadow-[inset_0_0_0_2px_var(--ink)]"
           >
             <input
               type="radio"
